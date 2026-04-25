@@ -243,16 +243,16 @@
                         'https://discord.lundbot69.com/traffic/invite-click'
 
                       try {
-                        fetch(trackingUrl, {
-                          method: 'POST',
-                          mode: 'cors',
-                          credentials: 'omit',
-                          keepalive: true,
-                          headers: {
-                            'Content-Type': 'text/plain;charset=UTF-8',
+                        fetch(
+                          'https://discord.lundbot69.com/traffic/invite-click',
+                          {
+                            method: 'POST',
+                            mode: 'cors',
+                            credentials: 'omit',
+                            keepalive: true,
+                            body: '',
                           },
-                          body: '',
-                        }).catch(function () {})
+                        ).catch(() => {})
                       } catch (error) {
                         console.error('Error sending invite click data:', error)
                       }
