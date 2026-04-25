@@ -91,6 +91,7 @@ header {
   box-shadow: var(--shadow-subtle);
   position: relative;
   overflow: hidden;
+  flex-shrink: 0;
 }
 
 .brand-logo::after {
