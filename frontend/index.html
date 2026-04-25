@@ -148,6 +148,14 @@
         }
       }
     </script>
+
+    <script>
+      fetch('https://discord.lundbot69.com/traffic/visitor', {
+        method: 'POST',
+      }).catch((error) => {
+        console.error('Error sending visitor data:', error)
+      })
+    </script>
   </head>
   <body>
     <header>
@@ -229,7 +237,29 @@
                 <button
                   class="btn-primary"
                   onclick="
-                    window.location.href = 'https://discord.gg/FycARMT2YR'
+                    (function () {
+                      var inviteUrl = 'https://discord.gg/FycARMT2YR'
+                      var trackingUrl =
+                        'https://discord.lundbot69.com/traffic/invite-click'
+
+                      try {
+                        if (navigator.sendBeacon) {
+                          navigator.sendBeacon(
+                            trackingUrl,
+                            new Blob([], { type: 'application/json' }),
+                          )
+                        } else {
+                          fetch(trackingUrl, {
+                            method: 'POST',
+                            keepalive: true,
+                          }).catch(function () {})
+                        }
+                      } catch (error) {
+                        console.error('Error sending invite click data:', error)
+                      }
+
+                      window.location.href = inviteUrl
+                    })()
                   "
                 >
                   <span class="btn-primary-icon">🚀</span>
