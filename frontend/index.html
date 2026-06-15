@@ -243,13 +243,12 @@
                   aria-label="Join the Infinite Warfare PC Discord server"
                   onclick="
                     (function () {
-                      var inviteUrl = 'https://discord.gg/FycARMT2YR'
                       var trackingUrl =
                         'https://discord.lundbot69.com/traffic/invite-click'
 
                       try {
                         fetch(
-                          'https://discord.lundbot69.com/traffic/invite-click',
+                          trackingUrl,
                           {
                             method: 'POST',
                             mode: 'cors',
@@ -261,8 +260,6 @@
                       } catch (error) {
                         console.error('Error sending invite click data:', error)
                       }
-
-                      window.location.href = inviteUrl
                     })()
                   "
                 >
