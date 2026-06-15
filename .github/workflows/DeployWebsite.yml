@@ -17,6 +17,7 @@ jobs:
         run: |
           mkdir build
           cp -r frontend/* build/
+          touch build/.nojekyll
 
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v3
