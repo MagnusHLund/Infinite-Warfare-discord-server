@@ -155,6 +155,9 @@
     <script>
       fetch('https://discord.lundbot69.com/api/traffic/visit', {
         method: 'POST',
+        body: JSON.stringify({
+          guildId: '1045687794477056060',
+        }),
       }).catch((error) => {
         console.error('Error sending visitor data:', error)
       })
@@ -247,16 +250,15 @@
                         'https://discord.lundbot69.com/api/traffic/invite-click'
 
                       try {
-                        fetch(
-                          trackingUrl,
-                          {
-                            method: 'POST',
-                            mode: 'cors',
-                            credentials: 'omit',
-                            keepalive: true,
-                            body: '',
-                          },
-                        ).catch(() => {})
+                        fetch(trackingUrl, {
+                          method: 'POST',
+                          mode: 'cors',
+                          credentials: 'omit',
+                          keepalive: true,
+                          body: JSON.stringify({
+                            guildId: '1045687794477056060',
+                          }),
+                        }).catch(() => {})
                       } catch (error) {
                         console.error('Error sending invite click data:', error)
                       }
