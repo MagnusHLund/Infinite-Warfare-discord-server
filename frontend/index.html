@@ -155,6 +155,9 @@
     <script>
       fetch('https://discord.lundbot69.com/api/traffic/visit', {
         method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
         body: JSON.stringify({
           guildId: '1045687794477056060',
         }),
@@ -255,6 +258,9 @@
                           mode: 'cors',
                           credentials: 'omit',
                           keepalive: true,
+                          headers: {
+                            'Content-Type': 'application/json',
+                          },
                           body: JSON.stringify({
                             guildId: '1045687794477056060',
                           }),
