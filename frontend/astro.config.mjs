@@ -6,7 +6,7 @@ const site = 'https://infinitewarfarecommunity.com'
 
 export default defineConfig({
   site,
-  trailingSlash: 'always',
+  trailingSlash: 'ignore',
   integrations: [
     react(),
     sitemap({

@@ -149,7 +149,12 @@ const articleData = {
       )}
     </header>
 
-    <div class="article-layout">
+    <div
+      class:list={[
+        'article-layout',
+        tocHeadings.length <= 1 && 'article-layout-no-toc',
+      ]}
+    >
       {tocHeadings.length > 1 && (
         <nav class="table-of-contents" aria-label="On this page">
           <h2>On this page</h2>

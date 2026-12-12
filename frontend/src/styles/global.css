@@ -727,6 +727,10 @@ p {
   padding-top: 2.3rem;
 }
 
+.article-layout-no-toc {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .table-of-contents {
   position: sticky;
   top: 1.5rem;
