@@ -1,0 +1,127 @@
+---
+import { Image } from 'astro:assets';
+import serverLogo from '../assets/discordServerLogo.png';
+import ButtonLink from '../components/ButtonLink.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+const inviteUrl =
+  'https://discord.gg/FycARMT2YR?referrer=infinitewarfarecommunity.com';
+const pageTitle =
+  'Infinite Warfare PC Community | Guides & Discord Help';
+const description =
+  "Join the Infinite Warfare PC Discord for Zombies Easter egg help, Mephistopheles, Director's Cut, Willard Wyler, multiplayer, and community events.";
+---
+
+<SiteLayout title={pageTitle} description={description}>
+  <section class="home-hero" aria-labelledby="home-title">
+    <div class="hero-copy">
+      <p class="eyebrow hero-eyebrow">
+        <span class="status-dot" aria-hidden="true"></span>
+        The Infinite Warfare PC community
+      </p>
+      <h1 id="home-title">
+        The <span>Infinite Warfare</span> hub for help, carries, and community.
+      </h1>
+      <p class="hero-description">
+        Whether you need a full Easter egg carry, help unlocking Willard
+        Wyler, or a hand getting Director's Cut, this is the place. Our
+        community has helped players since 2022, and there's always someone
+        ready to answer questions, squad up, or help you through a run.
+      </p>
+      <div class="hero-actions">
+        <ButtonLink href={inviteUrl} tracking>
+          Join the Discord
+        </ButtonLink>
+        <ButtonLink href="/guides/" variant="secondary">
+          Browse our guides
+        </ButtonLink>
+      </div>
+      <ul class="hero-points" aria-label="Community highlights">
+        <li><span aria-hidden="true">●</span> Text and voice chats</li>
+        <li><span aria-hidden="true">●</span> Friendly, moderated community</li>
+        <li><span aria-hidden="true">●</span> Multiplayer and Zombies events</li>
+      </ul>
+    </div>
+
+    <aside class="community-card" aria-label="About the community">
+      <div class="community-card-top">
+        <Image
+          src={serverLogo}
+          alt="Infinite Warfare PC Discord community logo"
+          width={64}
+          height={64}
+          format="webp"
+          loading="eager"
+        />
+        <div>
+          <p class="community-card-title">Infinite Warfare PC</p>
+          <p class="community-card-subtitle">A community built on helping out</p>
+        </div>
+      </div>
+      <div class="community-card-rule"></div>
+      <p>
+        Infinite Warfare PC began as a Steam guide dedicated to helping players
+        complete Infinite Warfare Zombies Easter eggs  -  no paywalls, just
+        community support. Since then, it has grown into a place to find
+        teammates, get step-by-step guidance, unlock Director's Cut, get help
+        with Mephistopheles, or work toward Willard Wyler.
+      </p>
+      <p>
+        Members also share clips, troubleshoot issues, and
+        organize events for both multiplayer and Zombies. Whether you are stuck
+        on a step, want a full carry, or just need a squad for a fresh run, you
+        can find people here who enjoy helping.
+      </p>
+      <p>
+        The community has been helping Infinite Warfare players since November
+        2022. Bring a question, join an event, or just come hang out.
+      </p>
+      <a class="text-link" href={inviteUrl} data-track-invite>
+        Meet the community
+      </a>
+    </aside>
+  </section>
+
+  <section class="help-section" aria-labelledby="help-title">
+    <div class="section-intro">
+      <p class="eyebrow">A helpful place to start</p>
+      <h2 id="help-title">There's always a reason to squad up.</h2>
+      <p>
+        Get practical help from other players, then use the growing guide
+        library whenever you want to explore at your own pace.
+      </p>
+    </div>
+    <div class="benefit-grid">
+      <article class="benefit-card">
+        <h3>Plan a co-op run</h3>
+        <p>Find people for Easter eggs, boss fights, or a relaxed Zombies or Multiplayer game.</p>
+      </article>
+      <article class="benefit-card">
+        <h3>Get unstuck</h3>
+        <p>Ask questions about steps, progression, Director's Cut, or PC issues.</p>
+      </article>
+      <article class="benefit-card">
+        <h3>Use the guides</h3>
+        <p>Browse organized notes and walkthroughs written for the community.</p>
+      </article>
+      <article class="benefit-card">
+        <h3>Join community events</h3>
+        <p>Take part in multiplayer and Zombies events, meet other players, and find your next squad.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="guide-callout" aria-labelledby="guide-callout-title">
+    <div>
+      <p class="eyebrow">Knowledge base</p>
+      <h2 id="guide-callout-title">Build your next run on good intel.</h2>
+      <p>
+        Explore map and Easter egg guides, weapons, bosses, progression, and
+        practical game help.
+      </p>
+    </div>
+    <ButtonLink href="/guides/" variant="secondary">
+      Explore all guides
+    </ButtonLink>
+  </section>
+</SiteLayout>

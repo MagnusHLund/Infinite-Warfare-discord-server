@@ -1,0 +1,35 @@
+---
+import { Image } from 'astro:assets';
+import serverLogo from '../assets/discordServerLogo.png';
+
+const inviteUrl =
+  'https://discord.gg/FycARMT2YR?referrer=infinitewarfarecommunity.com';
+---
+
+<header class="site-header">
+  <a class="brand" href="/" aria-label="Infinite Warfare PC Community home">
+    <Image
+      class="brand-mark"
+      src={serverLogo}
+      alt=""
+      width={48}
+      height={48}
+      format="webp"
+      loading="eager"
+      fetchpriority="high"
+    />
+    <span class="brand-copy">
+      <span class="brand-name">Infinite Warfare PC</span>
+      <span class="brand-description">The IW PC community hub</span>
+    </span>
+  </a>
+  <nav class="site-nav" aria-label="Main navigation">
+    <a href="/guides/">Guides</a>
+    <a href="/write/">Write a guide</a>
+    <a
+      class="button button-small button-primary"
+      href={inviteUrl}
+      data-track-invite
+    >Join Discord</a>
+  </nav>
+</header>

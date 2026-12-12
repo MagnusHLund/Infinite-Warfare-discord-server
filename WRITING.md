@@ -1,0 +1,52 @@
+# Writing and publishing a guide
+
+Anyone can write and submit a complete guide without editing website code. The goal is to send a finished, useful article that a player can follow, not just an idea or pitch.
+
+## Submit a guide
+
+1. Open the public [guide submission form](https://github.com/MagnusHLund/Infinite-Warfare-discord-server/issues/new?template=article-submission.yml).
+2. Write the full article in Markdown. Include the context, prerequisites, and complete steps or explanation a reader needs. A short article is welcome if it fully answers one question.
+3. If you want a live preview while writing, use [Dillinger](https://dillinger.io/). Paste the complete article into the form's guide field. GitHub displays the submitted Markdown in a code block so it is easy to review and copy. Add its title, a short summary, topic, and the exact name or handle you want published as the author.
+4. Submit it for review. A maintainer may ask a question or suggest a small edit, then prepare accepted guides for the website.
+
+The submission form requires a GitHub account.
+Do not include private information. By submitting, you are asking for the material to be published on this website under your name or handle.
+
+## Publish a reviewed guide
+
+Each published guide is one Markdown file in src/content/articles/. Copy src/content/templates/article.md to a new file named with a short, lowercase URL slug, such as spaceland-power-switch.md.
+
+Edit the text between the --- lines at the top:
+
+- title: a specific, readable title. Keep it under 70 characters.
+- description: a useful search summary between 50 and 160 characters.
+- category: choose Maps, Easter eggs, Weapons, Bosses, Progression, Game help, or Community.
+- author: the writer's name or community handle.
+- authorType: use Person for an individual writer; use Organization for a community or group byline.
+- pubDate: replace REPLACE-WITH-YYYY-MM-DD with the first publication date as YYYY-MM-DD.
+- updated date: generated from the latest Git commit that changed the article file.
+- tags: optional search terms readers might use.
+- relatedArticles: optional article file IDs, without .md.
+- image and imageAlt: optional cover image and descriptive alternative text. Ask a maintainer to add it if needed; Astro optimizes it during the build.
+- draft: keep true while reviewing. Set it to false when the guide is ready to publish.
+
+Write a complete article underneath the front matter using ordinary text. Do not leave it as an idea, pitch, or partial outline. It should make sense to a reader who cannot ask you to finish the explanation. Use ## for section headings, 1. for steps that must stay in order, and - for unordered lists. Wrap code or commands in triple backticks to show them in a code block. Markdown images need descriptive alt text. Put image files in src/content/articles/images/ and link to each one with a relative path, such as ![The power switch beside the door](./images/power-switch.webp). Astro optimizes images linked this way when it builds the site.
+
+## Add pictures
+
+Add pictures to your Markdown guide in Dillinger. When you copy the complete guide into the GitHub form, check that each picture is still included and in the right place. GitHub includes the pictures in the guide submission, and a maintainer will add them to the published article.
+
+After review, a maintainer saves the pictures under src/content/articles/images/ and adds them to the article with descriptive alt text. A cover image can also be added to the article metadata so it appears at the top of the guide and in social previews.
+
+The content schema checks required fields, date formats, category names, description length, and image details during the site build. A failed build points to the file and field that needs attention.
+
+## SEO and editorial checklist
+
+- Answer one real player question with original, specific information.
+- Keep the title, summary, and article focused on the same question.
+- Start with a brief answer or overview before background.
+- Use headings in a logical order and link to relevant guides.
+- Explain whether instructions differ for solo and co-op play when relevant.
+- Credit sources and get permission before using someone else's images or text.
+- Add an update date only after making a meaningful content change.
+- Do not add keywords that are not useful to a reader.

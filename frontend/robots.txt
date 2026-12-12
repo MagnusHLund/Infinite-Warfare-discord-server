@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /media/
-
-Sitemap: https://infinitewarfarecommunity.com/sitemap.xml

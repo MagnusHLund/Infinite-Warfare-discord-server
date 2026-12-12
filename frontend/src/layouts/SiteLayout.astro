@@ -1,0 +1,168 @@
+---
+import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+
+type Breadcrumb = {
+  name: string;
+  url: string;
+};
+
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string | null;
+  image?: string;
+  imageAlt?: string;
+  imageWidth?: number;
+  imageHeight?: number;
+  robots?: string;
+  pageType?: 'website' | 'article';
+  articlePublishedAt?: Date;
+  articleModifiedAt?: Date;
+  articleSection?: string;
+  articleTags?: string[];
+  breadcrumbs?: Breadcrumb[];
+  articleData?: Record<string, unknown>;
+}
+
+const {
+  title,
+  description,
+  canonical: canonicalOverride,
+  image,
+  imageAlt = 'Infinite Warfare PC community logo',
+  imageWidth,
+  imageHeight,
+  robots = 'index, follow, max-image-preview:large',
+  pageType = 'website',
+  articlePublishedAt,
+  articleModifiedAt,
+  articleSection,
+  articleTags = [],
+  breadcrumbs = [{ name: 'Home', url: '/' }],
+  articleData,
+} = Astro.props;
+
+const siteUrl = Astro.site ?? new URL('https://infinitewarfarecommunity.com');
+const canonical =
+  canonicalOverride === null
+    ? undefined
+    : canonicalOverride
+      ? new URL(canonicalOverride, siteUrl).href
+      : new URL(Astro.url.pathname, siteUrl).href;
+const socialImage = image
+  ? new URL(image, siteUrl).href
+  : new URL('/media/logo/discordServerLogo.png', siteUrl).href;
+const breadcrumbData = {
+  '@type': 'BreadcrumbList',
+  itemListElement: breadcrumbs.map((crumb, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: crumb.name,
+    item: new URL(crumb.url, siteUrl).href,
+  })),
+};
+const organization = {
+  '@type': 'Organization',
+  '@id': new URL('/#organization', siteUrl).href,
+  name: 'Infinite Warfare PC',
+  url: siteUrl.href,
+  logo: new URL('/media/logo/discordServerLogo.png', siteUrl).href,
+  description:
+    'A Discord community for Infinite Warfare PC players, with a focus on Zombies co-op, guidance, and helping players connect.',
+  sameAs: [
+    'https://discord.gg/FycARMT2YR?referrer=infinitewarfarecommunity.com',
+    'https://steamcommunity.com/sharedfiles/filedetails/?id=2886817577',
+  ],
+};
+const website = {
+  '@type': 'WebSite',
+  '@id': new URL('/#website', siteUrl).href,
+  url: siteUrl.href,
+  name: 'Infinite Warfare PC Community',
+  publisher: { '@id': organization['@id'] },
+  inLanguage: 'en',
+};
+const webPage = {
+  '@type': 'WebPage',
+  '@id': canonical ? canonical + '#webpage' : undefined,
+  url: canonical,
+  name: title,
+  description,
+  isPartOf: { '@id': website['@id'] },
+  inLanguage: 'en',
+  ...(image
+    ? { primaryImageOfPage: { '@type': 'ImageObject', url: socialImage } }
+    : {}),
+};
+const graph = [
+  organization,
+  website,
+  webPage,
+  breadcrumbData,
+  ...(articleData ? [articleData] : []),
+];
+const safeJsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': graph,
+}).replaceAll('<', '\\u003c');
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#090d14" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/media/logo/discordServerLogo.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/media/logo/discordServerLogo.png" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="Infinite Warfare PC Community" />
+    <meta property="og:type" content={pageType} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:alt" content={imageAlt} />
+    {imageWidth && <meta property="og:image:width" content={String(imageWidth)} />}
+    {imageHeight && <meta property="og:image:height" content={String(imageHeight)} />}
+    {pageType === 'article' && articlePublishedAt && (
+      <meta property="article:published_time" content={articlePublishedAt.toISOString()} />
+    )}
+    {pageType === 'article' && articleModifiedAt && (
+      <meta property="article:modified_time" content={articleModifiedAt.toISOString()} />
+    )}
+    {pageType === 'article' && articleSection && (
+      <meta property="article:section" content={articleSection} />
+    )}
+    {pageType === 'article' && articleTags.map((tag) => (
+      <meta property="article:tag" content={tag} />
+    ))}
+    <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+    <meta name="discord-invite" content="https://discord.gg/FycARMT2YR?referrer=infinitewarfarecommunity.com" />
+    <script type="application/ld+json" set:html={safeJsonLd}></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <SiteHeader />
+    <main id="main-content">
+      <slot />
+    </main>
+    <SiteFooter />
+    <script>
+      import '../scripts/community-tracking';
+    </script>
+  </body>
+</html>

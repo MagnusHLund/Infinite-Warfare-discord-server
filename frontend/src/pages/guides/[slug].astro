@@ -1,0 +1,195 @@
+---
+import { getCollection, render } from 'astro:content';
+import { Image } from 'astro:assets';
+import { execFileSync } from 'node:child_process';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ButtonLink from '../../components/ButtonLink.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('articles', ({ data }) => !data.draft);
+  return articles.map((article) => {
+    let lastEditedAt: Date | undefined;
+    try {
+      const date = execFileSync(
+        'git',
+        [
+          'log',
+          '-1',
+          '--format=%cs',
+          '--',
+          'src/content/articles/' + article.id + '.md',
+        ],
+        { encoding: 'utf8' },
+      ).trim();
+      if (date) {
+        const parsedDate = new Date(date + 'T00:00:00Z');
+        if (!Number.isNaN(parsedDate.valueOf())) lastEditedAt = parsedDate;
+      }
+    } catch {
+      // Local builds without Git history fall back to the publication date.
+    }
+
+    return {
+      params: { slug: article.id },
+      props: { article, lastEditedAt },
+    };
+  });
+}
+
+const { article, lastEditedAt } = Astro.props;
+const { Content, headings } = await render(article);
+const published = article.data.pubDate;
+const modified =
+  lastEditedAt && lastEditedAt > published ? lastEditedAt : published;
+const hasBeenUpdated = modified > published;
+const siteUrl = Astro.site ?? new URL('https://infinitewarfarecommunity.com');
+const pageUrl = new URL('/guides/' + article.id + '/', siteUrl).href;
+const imageUrl = article.data.image
+  ? new URL(article.data.image.src, siteUrl).href
+  : undefined;
+const tocHeadings = headings.filter((heading) => heading.depth <= 3);
+const allArticles = await getCollection('articles', ({ data }) => !data.draft);
+const relatedArticles = article.data.relatedArticles.flatMap((id) => {
+  const related = allArticles.find((candidate) => candidate.id === id);
+  return related && related.id !== article.id ? [related] : [];
+});
+const articleData = {
+  '@type': 'BlogPosting',
+  '@id': pageUrl + '#article',
+  headline: article.data.title,
+  description: article.data.description,
+  datePublished: published.toISOString(),
+  dateModified: modified.toISOString(),
+  mainEntityOfPage: pageUrl,
+  author: {
+    '@type': article.data.authorType,
+    name: article.data.author,
+  },
+  publisher: { '@id': new URL('/#organization', siteUrl).href },
+  articleSection: article.data.category,
+  inLanguage: 'en',
+  ...(imageUrl
+    ? {
+        image: [
+          {
+            '@type': 'ImageObject',
+            url: imageUrl,
+            width: article.data.image?.width,
+            height: article.data.image?.height,
+          },
+        ],
+      }
+    : {}),
+};
+---
+
+<SiteLayout
+  title={article.data.title}
+  description={article.data.description}
+  image={article.data.image?.src}
+  imageAlt={article.data.imageAlt}
+  imageWidth={article.data.image?.width}
+  imageHeight={article.data.image?.height}
+  articlePublishedAt={published}
+  articleModifiedAt={modified}
+  articleSection={article.data.category}
+  articleTags={article.data.tags}
+  pageType="article"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Guides', url: '/guides/' },
+    { name: article.data.title, url: '/guides/' + article.id + '/' },
+  ]}
+  articleData={articleData}
+>
+  <article class="article-page">
+    <Breadcrumbs
+      items={[
+        { name: 'Home', url: '/' },
+        { name: 'Guides', url: '/guides/' },
+        { name: article.data.title, url: '/guides/' + article.id + '/' },
+      ]}
+    />
+    <header class="article-header">
+      <p class="eyebrow">{article.data.category}</p>
+      <h1>{article.data.title}</h1>
+      <p class="article-summary">{article.data.description}</p>
+      <div class="article-byline">
+        <span>By {article.data.author}</span>
+        <span aria-hidden="true">|</span>
+        <time datetime={published.toISOString()}>
+          Published {published.toLocaleDateString('en', {
+            dateStyle: 'long',
+            timeZone: 'UTC',
+          })}
+        </time>
+        {hasBeenUpdated && (
+          <>
+            <span aria-hidden="true">|</span>
+            <time datetime={modified.toISOString()}>
+              Updated {modified.toLocaleDateString('en', {
+                dateStyle: 'long',
+                timeZone: 'UTC',
+              })}
+            </time>
+          </>
+        )}
+      </div>
+      {article.data.image && (
+        <Image
+          class="article-cover"
+          src={article.data.image}
+          alt={article.data.imageAlt ?? ''}
+          width={article.data.image.width}
+          height={article.data.image.height}
+          format="webp"
+          fetchpriority="high"
+        />
+      )}
+    </header>
+
+    <div class="article-layout">
+      {tocHeadings.length > 1 && (
+        <nav class="table-of-contents" aria-label="On this page">
+          <h2>On this page</h2>
+          <ol>
+            {tocHeadings.map((heading) => (
+              <li class:list={[heading.depth === 3 && 'toc-nested']}>
+                <a href={'#' + heading.slug}>{heading.text}</a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )}
+      <div class="prose">
+        <Content />
+      </div>
+    </div>
+
+    {relatedArticles.length > 0 && (
+      <section class="related-guides" aria-labelledby="related-guides-title">
+        <h2 id="related-guides-title">Related guides</h2>
+        <ul>
+          {relatedArticles.map((related) => (
+            <li>
+              <a href={'/guides/' + related.id + '/'}>
+                {related.data.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <footer class="article-footer">
+      <p>Need a teammate or a hand with another step? Ask the community.</p>
+      <ButtonLink
+        href="https://discord.gg/FycARMT2YR?referrer=infinitewarfarecommunity.com"
+        tracking
+      >
+        Join the Discord
+      </ButtonLink>
+    </footer>
+  </article>
+</SiteLayout>
