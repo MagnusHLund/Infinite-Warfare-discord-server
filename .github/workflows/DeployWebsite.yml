@@ -35,13 +35,9 @@ jobs:
         working-directory: frontend
         run: npm ci
 
-      - name: Check Astro and TypeScript
+      - name: Check, build, and test the site
         working-directory: frontend
-        run: npm run check
-
-      - name: Build static site
-        working-directory: frontend
-        run: npm run build
+        run: npm test
 
       - name: Disable Jekyll processing
         run: touch frontend/dist/.nojekyll
