@@ -1,0 +1,62 @@
+---
+import { getCollection } from 'astro:content';
+import GuidesSearch from '../../components/GuidesSearch';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+
+const categories = [
+  'Maps',
+  'Easter eggs',
+  'Weapons',
+  'Bosses',
+  'Progression',
+  'Game help',
+  'Community',
+];
+const articles = (await getCollection('articles', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const guides = articles.map((article) => ({
+  title: article.data.title,
+  description: article.data.description,
+  category: article.data.category,
+  tags: article.data.tags,
+  url: '/guides/' + article.id + '/',
+}));
+---
+
+<SiteLayout
+  title="Infinite Warfare Guides | Community Knowledge Base"
+  description="Browse community-written Infinite Warfare guides covering maps, Easter eggs, weapons, bosses, progression, and PC game help."
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Guides', url: '/guides/' },
+  ]}
+>
+  <div class="page-heading">
+    <Breadcrumbs
+      items={[
+        { name: 'Home', url: '/' },
+        { name: 'Guides', url: '/guides/' },
+      ]}
+    />
+    <p class="eyebrow">The field manual</p>
+    <h1>Infinite Warfare guides</h1>
+    <p class="page-lede">
+      Community-written notes and walkthroughs for the maps, Easter eggs,
+      weapons, bosses, unlocks and more in Call of Duty: Infinite Warfare.
+    </p>
+  </div>
+
+  <GuidesSearch guides={guides} categories={categories} client:visible />
+
+  <aside class="contribute-callout">
+    <div>
+      <p class="eyebrow">Know something worth sharing?</p>
+      <h2>Help the next player through it.</h2>
+      <p>Write a complete guide in Markdown, then submit it with a short form. No coding is needed.</p>
+    </div>
+    <a class="button button-secondary" href="/write/">
+      How to contribute
+    </a>
+  </aside>
+</SiteLayout>

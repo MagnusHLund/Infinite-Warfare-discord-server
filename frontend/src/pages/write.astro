@@ -1,0 +1,104 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+
+const articleTemplateUrl =
+  'https://github.com/MagnusHLund/Infinite-Warfare-discord-server/blob/main/frontend/src/content/templates/article.md';
+---
+
+<SiteLayout
+  title="Write an Infinite Warfare Guide | Submit a Contribution"
+  description="Write and submit a complete Infinite Warfare guide in Markdown."
+  robots="noindex, follow"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Write a guide', url: '/write/' },
+  ]}
+>
+  <section class="writer-page">
+    <Breadcrumbs
+      items={[
+        { name: 'Home', url: '/' },
+        { name: 'Write a guide', url: '/write/' },
+      ]}
+    />
+    <div class="writer-card">
+      <p class="eyebrow">Write for the community</p>
+      <h1>Write a guide players can follow.</h1>
+      <p class="page-lede">
+        Submit your guide.
+        A focused article which answers a players question or teaches them something new.
+      </p>
+      <ol class="writer-steps">
+        <li>
+          <span class="step-number">01</span>
+          <div>
+            <h2>Write the complete guide</h2>
+            <p>
+              Explain the whole solution so a reader can use it without needing
+              you to finish the explanation. Include the context, prerequisites,
+              steps, and any useful warnings or troubleshooting.
+              Take a look at our
+              <a href={articleTemplateUrl} target="_blank" rel="noopener noreferrer" style="font-weight: bold;"> article template </a>
+              for an example structure. The form collects the details needed to
+              publish your guide, so you can focus on the writing.
+            </p>
+          </div>
+        </li>
+        <li>
+          <span class="step-number">02</span>
+          <div>
+            <h2>Write it in Markdown</h2>
+            <p>
+              You can write it in any text editor and save it as a .md file.
+              If you want to preview the formatting as you write, try the
+              <a
+                href="https://dillinger.io/"
+                target="_blank"
+                style="font-weight: bold;"
+                rel="noopener noreferrer"
+              > Dillinger live Markdown editor</a>.
+              Paste the complete text into the submission form with its title,
+              summary, topic, and the byline you want shown. The submitted
+              Markdown appears in a code block in the GitHub issue, so it is
+              easy to review and copy.
+            </p>
+          </div>
+        </li>
+        <li>
+          <span class="step-number">03</span>
+          <div>
+            <h2>Keep your pictures in the guide</h2>
+            <p>
+              If your guide has pictures, make sure they are included when you
+              copy the complete guide from Dillinger into the GitHub form. Check
+              that each picture is still in the right place before submitting.
+            </p>
+          </div>
+        </li>
+        <li>
+          <span class="step-number">04</span>
+          <div>
+            <h2>We review and publish it</h2>
+            <p>
+              A maintainer reviews the guide for clarity and accuracy. We may
+              ask a question or suggest a small edit, but the submission should
+              already be a complete article that is ready for readers.
+            </p>
+          </div>
+        </li>
+      </ol>
+      <a
+        class="button button-primary writer-submit"
+        href="https://github.com/MagnusHLund/Infinite-Warfare-discord-server/issues/new?template=article-submission.yml"
+        rel="nofollow"
+      >
+        Submit your finished guide
+      </a>
+      <p class="writer-note">
+        Submissions use GitHub's form and require a GitHub account. Please do
+        not include personal information that you do not want published.
+      </p>
+    </div>
+  </section>
+</SiteLayout>

@@ -1,0 +1,21 @@
+---
+const year = new Date().getFullYear();
+const inviteUrl =
+  'https://discord.gg/FycARMT2YR?referrer=infinitewarfarecommunity.com';
+---
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <a class="footer-brand" href="/">Infinite Warfare PC Community</a>
+    <p>
+      An independent community resource for Call of Duty: Infinite Warfare.
+      Not affiliated with Activision or Infinity Ward.
+    </p>
+    <div class="footer-links">
+      <a href="/guides/">Guides</a>
+      <a href="/write/">Submit a guide</a>
+      <a href={inviteUrl} data-track-invite>Discord</a>
+    </div>
+    <small>© {year} Infinite Warfare PC Community</small>
+  </div>
+</footer>

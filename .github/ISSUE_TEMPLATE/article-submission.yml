@@ -1,0 +1,77 @@
+name: Submit a guide
+description: Submit a complete, reader-ready Infinite Warfare guide in Markdown.
+title: '[Guide submission]: '
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for writing for the community. Please submit a complete guide that a player can follow from start to finish, not an idea, pitch, or partial outline. A short article is fine when it fully answers the question. A maintainer will review it before publishing.
+  - type: input
+    id: article_title
+    attributes:
+      label: Guide title
+      description: Give the finished guide a clear title that says what a player will learn or accomplish.
+      placeholder: How to ...
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Short summary
+      description: In one or two sentences, describe what the complete guide explains.
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Topic
+      options:
+        - Maps
+        - Easter eggs
+        - Weapons
+        - Bosses
+        - Progression
+        - Game help
+        - Community
+    validations:
+      required: true
+  - type: input
+    id: author
+    attributes:
+      label: Name to publish under
+      description: Enter the exact name or community handle you want shown as the article author.
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: |
+        Want a live preview while writing? [Dillinger's Markdown editor](https://dillinger.io/) shows how your guide will look as you type. You can also start from [our guide template](https://github.com/MagnusHLund/Infinite-Warfare-discord-server/blob/main/frontend/src/content/templates/article.md). If your guide has pictures, make sure they are included when you copy the complete guide from Dillinger into the form.
+  - type: textarea
+    id: article
+    attributes:
+      label: Your complete guide (Markdown)
+      description: Paste the finished article here in Markdown. You can draft it in Dillinger and paste the complete guide here. Include enough context, prerequisites, and steps for a reader to follow the whole solution without asking you to finish it. Make sure any pictures in your guide are still included in the text you paste. GitHub will show the submitted Markdown in a code block so it is easy to review and copy.
+      placeholder: |
+        Start with a short introduction explaining what the reader will learn.
+
+        ## Before you start
+
+        List any prerequisites or setup.
+
+        ## Steps
+        1. Explain the first step.
+        2. Explain the next step.
+
+        ## If something goes wrong
+
+        Explain common issues and how to recover.
+      render: markdown
+    validations:
+      required: true
+  - type: checkboxes
+    id: publishing
+    attributes:
+      label: Publishing permission
+      options:
+        - label: I wrote this contribution or have permission to share it, and I agree it may be published on the Infinite Warfare PC Community website with my name or handle.
+          required: true
