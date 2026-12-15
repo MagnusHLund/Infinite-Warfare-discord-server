@@ -1,6 +1,6 @@
 ---
-title: 'Why join our Discord server?'
-description: 'Meet the Infinite Warfare PC community for Zombies help, multiplayer, events, and classes for new or old players on Steam or Microsoft Store.'
+title: 'Why join our Discord server (IWPC)?'
+description: 'Meet the Infinite Warfare PC (IWPC) community for Zombies help, multiplayer, events, and classes for new or old players on Steam or Microsoft Store.'
 category: 'Community'
 author: 'Magnus Lund'
 authorType: 'Person'
