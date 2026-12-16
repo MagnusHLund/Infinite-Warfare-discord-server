@@ -13,7 +13,7 @@ const categories = [
   'Game help',
   'Community',
 ];
-const articles = (await getCollection('articles', ({ data }) => !data.draft))
+const articles = (await getCollection('articles'))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 const guides = articles.map((article) => ({
   title: article.data.title,

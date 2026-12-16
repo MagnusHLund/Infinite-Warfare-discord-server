@@ -1,0 +1,147 @@
+import GuideImageManager from './GuideImageManager'
+import type { GuideMetadata, LocalImage } from './types'
+import { guideCategories } from './types'
+
+interface Props {
+  metadata: GuideMetadata
+  markdown: string
+  images: LocalImage[]
+  onMetadataChange: (field: keyof GuideMetadata, value: string) => void
+  onMarkdownChange: (value: string) => void
+  onImageFilesSelected: (files: FileList | null) => void
+  onImageMarkdownCopy: (image: LocalImage) => void
+}
+
+export default function GuideTextEditor({
+  metadata,
+  markdown,
+  images,
+  onMetadataChange,
+  onMarkdownChange,
+  onImageFilesSelected,
+  onImageMarkdownCopy,
+}: Props) {
+  return (
+    <div className="guide-editor-text">
+      <div className="guide-metadata-grid">
+        <label>
+          Guide title
+          <input
+            type="text"
+            required
+            minLength={12}
+            maxLength={70}
+            value={metadata.title}
+            onChange={(event) =>
+              onMetadataChange('title', event.currentTarget.value)
+            }
+            placeholder="A clear title for the guide"
+          />
+        </label>
+        <label>
+          Topic
+          <select
+            required
+            value={metadata.category}
+            onChange={(event) =>
+              onMetadataChange('category', event.currentTarget.value)
+            }
+          >
+            <option value="" disabled>
+              Select a topic
+            </option>
+            {guideCategories.map((category) => (
+              <option key={category}>{category}</option>
+            ))}
+          </select>
+          {!metadata.category && (
+            <span className="guide-field-help">
+              Choose a topic to enable preview.
+            </span>
+          )}
+        </label>
+        <label>
+          Summary
+          <textarea
+            rows={3}
+            required
+            minLength={50}
+            maxLength={160}
+            value={metadata.description}
+            onChange={(event) =>
+              onMetadataChange('description', event.currentTarget.value)
+            }
+            placeholder="In one or two sentences, explain what readers will learn."
+          />
+        </label>
+        <label className="guide-byline-field">
+          Byline
+          <input
+            className="guide-byline-input"
+            type="text"
+            required
+            minLength={2}
+            value={metadata.author}
+            onChange={(event) =>
+              onMetadataChange('author', event.currentTarget.value)
+            }
+            placeholder="Your name or community handle"
+          />
+        </label>
+        <label>
+          Tags
+          <textarea
+            rows={2}
+            required
+            value={metadata.tags}
+            onChange={(event) =>
+              onMetadataChange('tags', event.currentTarget.value)
+            }
+            placeholder="Zombies, community, co-op"
+          />
+          <span className="guide-field-help">
+            Use up to 5 distinct, relevant tags. Extra tags are omitted when
+            copying.
+          </span>
+        </label>
+        <label>
+          Related guides (optional)
+          <textarea
+            rows={2}
+            value={metadata.relatedArticles}
+            onChange={(event) =>
+              onMetadataChange('relatedArticles', event.currentTarget.value)
+            }
+            placeholder="why-join-our-discord-server"
+          />
+          <span className="guide-field-help">
+            Enter published guide IDs, separated by commas or new lines.
+          </span>
+        </label>
+      </div>
+      <label className="guide-markdown-label" htmlFor="guide-markdown">
+        Guide Markdown
+      </label>
+      <textarea
+        id="guide-markdown"
+        className="guide-markdown"
+        required
+        value={markdown}
+        onChange={(event) => onMarkdownChange(event.currentTarget.value)}
+        placeholder={
+          'Start with a short introduction.\n\n## Before you start\n\nList any requirements or prerequisites.\n\n## Steps\n\n1. Explain the first step.\n2. Explain what to do next.'
+        }
+        spellCheck
+      />
+      <GuideImageManager
+        images={images}
+        onFilesSelected={onImageFilesSelected}
+        onCopyMarkdown={onImageMarkdownCopy}
+      />
+      <p className="guide-editor-help">
+        Your guide, details, and images are saved in this browser. Images are
+        only used for preview, so attach them separately when submitting.
+      </p>
+    </div>
+  )
+}

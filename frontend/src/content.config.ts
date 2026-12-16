@@ -22,7 +22,6 @@ const articles = defineCollection({
     author: z.string().min(2),
     authorType: z.enum(['Person', 'Organization']).default('Person'),
     pubDate: z.coerce.date(),
-    draft: z.boolean().default(false),
     tags: z.array(z.string()).default([]),
     relatedArticles: z.array(z.string()).default([]),
     image: imageSchema().optional(),

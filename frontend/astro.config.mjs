@@ -13,7 +13,7 @@ export default defineConfig({
       filter: (page) =>
         !page.endsWith('/404.html') &&
         !page.endsWith('/sitemap.xml') &&
-        !page.endsWith('/write/'),
+        !page.endsWith('/write/preview/'),
       namespaces: {
         news: false,
         xhtml: false,

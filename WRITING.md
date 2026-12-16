@@ -6,7 +6,7 @@ Anyone can write and submit a complete guide without editing website code. The g
 
 1. Open the public [guide submission form](https://github.com/MagnusHLund/Infinite-Warfare-discord-server/issues/new?template=article-submission.yml).
 2. Write the full article in Markdown. Include the context, prerequisites, and complete steps or explanation a reader needs. A short article is welcome if it fully answers one question.
-3. If you want a live preview while writing, use [Dillinger](https://dillinger.io/). Paste the complete article into the form's guide field. GitHub displays the submitted Markdown in a code block so it is easy to review and copy. Add its title, a short summary, topic, and the exact name or handle you want published as the author.
+3. Use the site's [guide writing page](https://infinitewarfarecommunity.com/write/) to learn about contributing, then open its [writing and preview tool](https://infinitewarfarecommunity.com/write/preview/). Switch between Markdown text and the production-style preview. Copying the guide includes its title, summary, topic, byline, and publication date in guide-template frontmatter. Use the guide title as the GitHub issue title, paste the complete copied guide into the Markdown field, and confirm the publishing permission checkbox. Attach any image files separately. GitHub displays the submitted Markdown in a code block so it is easy to review and copy.
 4. Submit it for review. A maintainer may ask a question or suggest a small edit, then prepare accepted guides for the website.
 
 The submission form requires a GitHub account.
@@ -28,13 +28,14 @@ Edit the text between the --- lines at the top:
 - tags: optional search terms readers might use.
 - relatedArticles: optional article file IDs, without .md.
 - image and imageAlt: optional cover image and descriptive alternative text. Ask a maintainer to add it if needed; Astro optimizes it during the build.
-- draft: keep true while reviewing. Set it to false when the guide is ready to publish.
+
+Every guide file under src/content/articles/ is included in site builds. The deployment workflow runs only for commits to main, so merging a reviewed guide to main publishes it.
 
 Write a complete article underneath the front matter using ordinary text. Do not leave it as an idea, pitch, or partial outline. It should make sense to a reader who cannot ask you to finish the explanation. Use ## for section headings, 1. for steps that must stay in order, and - for unordered lists. Wrap code or commands in triple backticks to show them in a code block. Markdown images need descriptive alt text. Put image files in src/content/articles/images/ and link to each one with a relative path, such as ![The power switch beside the door](./images/power-switch.webp). Astro optimizes images linked this way when it builds the site.
 
 ## Add pictures
 
-Add pictures to your Markdown guide in Dillinger. When you copy the complete guide into the GitHub form, check that each picture is still included and in the right place. GitHub includes the pictures in the guide submission, and a maintainer will add them to the published article.
+Use the [writing and preview tool](https://infinitewarfarecommunity.com/write/preview/) to preview local images while writing: select the files in the editor and reference them with paths such as `![The power switch](./images/power-switch.webp)`. The files are only used for the local preview. Attach the images to the GitHub submission, then replace local paths with the image URLs supplied by GitHub.
 
 After review, a maintainer saves the pictures under src/content/articles/images/ and adds them to the article with descriptive alt text. A cover image can also be added to the article metadata so it appears at the top of the guide and in social previews.
 

@@ -5,7 +5,6 @@ category: 'Community'
 author: 'Magnus Lund'
 authorType: 'Person'
 pubDate: 2026-12-12
-draft: false
 tags:
   - 'Community'
   - 'Multiplayer events'

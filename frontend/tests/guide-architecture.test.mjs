@@ -78,12 +78,10 @@ const guides = await Promise.all(
       slug,
       source,
       ...frontmatter,
-      draft: /^draft:\s*true\s*$/m.test(frontmatter.yaml),
     };
   }),
 );
-const publishedGuides = guides.filter((guide) => !guide.draft);
-const draftGuides = guides.filter((guide) => guide.draft);
+const publishedGuides = guides;
 const guideIndex = await readFile(path.join(distRoot, 'guides/index.html'), 'utf8');
 const sitemapFiles = (await readdir(distRoot)).filter((file) => /^sitemap-.*\.xml$/.test(file));
 const sitemap = (await Promise.all(
@@ -112,18 +110,33 @@ test('each published guide has a valid URL slug and a generated route', async (t
   }
 });
 
-test('draft guides do not appear in the public directory or output', async (t) => {
-  for (const guide of draftGuides) {
-    await t.test(guide.slug, async () => {
-      const routePath = path.join(distRoot, 'guides', ...guide.slug.split('/'), 'index.html');
-      assert.equal(await exists(routePath), false, `Draft guide ${guide.slug} must not be built`);
-      assert.equal(
-        guideIndex.includes(`href="/guides/${guide.slug}/"`),
-        false,
-        `Draft guide ${guide.slug} must not appear in the guides directory`,
-      );
-    });
-  }
+test('the guide landing page is indexed and the writer tool is not', async () => {
+  const writePage = await readFile(path.join(distRoot, 'write/index.html'), 'utf8');
+  const writerPage = await readFile(
+    path.join(distRoot, 'write/preview/index.html'),
+    'utf8',
+  );
+  const submissionTemplate = await readFile(
+    path.resolve(frontendRoot, '../.github/ISSUE_TEMPLATE/article-submission.yml'),
+    'utf8',
+  );
+  assert.match(writePage, /<meta name="robots" content="index, follow/);
+  assert.ok(sitemap.includes('https://infinitewarfarecommunity.com/write/'));
+  assert.ok(writePage.includes('href="/write/preview/"'));
+  assert.match(writerPage, /<meta name="robots" content="noindex, follow">/);
+  assert.equal(sitemap.includes('https://infinitewarfarecommunity.com/write/preview/'), false);
+  assert.match(writerPage, />Text</);
+  assert.match(writerPage, />Preview</);
+  assert.doesNotMatch(writePage, /dillinger\.io/);
+  const submissionFields = [
+    ...submissionTemplate.matchAll(/^\s+- type: ([\w-]+)$/gm),
+  ].map((match) => match[1]);
+  assert.deepEqual(submissionFields, ['textarea', 'checkboxes']);
+  assert.match(submissionTemplate, /^title: '\[Guide submission\]: '/m);
+  assert.match(submissionTemplate, /Use the guide title for the GitHub issue title above/);
+  assert.match(submissionTemplate, /Publishing permission/);
+  assert.match(submissionTemplate, /required: true/);
+  assert.doesNotMatch(submissionTemplate, /dillinger\.io/);
 });
 
 test('published guide pages include canonical and article SEO metadata', async (t) => {

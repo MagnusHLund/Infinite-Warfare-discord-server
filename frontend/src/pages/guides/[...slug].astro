@@ -7,7 +7,7 @@ import ButtonLink from '../../components/ButtonLink.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 
 export async function getStaticPaths() {
-  const articles = await getCollection('articles', ({ data }) => !data.draft);
+  const articles = await getCollection('articles');
   return articles.map((article) => {
     let lastEditedAt: Date | undefined;
     try {
@@ -48,8 +48,29 @@ const pageUrl = new URL('/guides/' + article.id + '/', siteUrl).href;
 const imageUrl = article.data.image
   ? new URL(article.data.image.src, siteUrl).href
   : undefined;
-const tocHeadings = headings.filter((heading) => heading.depth <= 3);
-const allArticles = await getCollection('articles', ({ data }) => !data.draft);
+let tocSectionNumber = 0;
+let tocSubsectionNumber = 0;
+const tocHeadings = headings
+  .filter((heading) => heading.depth <= 3)
+  .map((heading) => {
+    if (heading.depth === 2) {
+      tocSectionNumber += 1;
+      tocSubsectionNumber = 0;
+    } else if (heading.depth === 3) {
+      tocSubsectionNumber += 1;
+    }
+
+    return {
+      ...heading,
+      tocNumber:
+        heading.depth === 3
+          ? tocSubsectionNumber
+          : heading.depth === 2
+            ? tocSectionNumber
+            : undefined,
+    };
+  });
+const allArticles = await getCollection('articles');
 const relatedArticles = article.data.relatedArticles.flatMap((id) => {
   const related = allArticles.find((candidate) => candidate.id === id);
   return related && related.id !== article.id ? [related] : [];
@@ -160,7 +181,10 @@ const articleData = {
           <h2>On this page</h2>
           <ol>
             {tocHeadings.map((heading) => (
-              <li class:list={[heading.depth === 3 && 'toc-nested']}>
+              <li
+                class:list={[heading.depth === 3 && 'toc-nested']}
+                value={heading.tocNumber}
+              >
                 <a href={'#' + heading.slug}>{heading.text}</a>
               </li>
             ))}
@@ -178,8 +202,9 @@ const articleData = {
         <ul>
           {relatedArticles.map((related) => (
             <li>
-              <a href={'/guides/' + related.id + '/'}>
-                {related.data.title}
+              <a class="related-guide-link" href={'/guides/' + related.id + '/'}>
+                <span>{related.data.title}</span>
+                <span class="related-guide-arrow" aria-hidden="true">→</span>
               </a>
             </li>
           ))}

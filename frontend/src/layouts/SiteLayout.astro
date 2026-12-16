@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import '../styles/guide-writer.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 
@@ -24,6 +25,8 @@ interface Props {
   articleTags?: string[];
   breadcrumbs?: Breadcrumb[];
   articleData?: Record<string, unknown>;
+  mainClass?: string;
+  bodyClass?: string;
 }
 
 const {
@@ -42,6 +45,8 @@ const {
   articleTags = [],
   breadcrumbs = [{ name: 'Home', url: '/' }],
   articleData,
+  mainClass,
+  bodyClass,
 } = Astro.props;
 
 const siteUrl = Astro.site ?? new URL('https://infinitewarfarecommunity.com');
@@ -154,10 +159,10 @@ const safeJsonLd = JSON.stringify({
     <meta name="discord-invite" content="https://discord.gg/FycARMT2YR?referrer=infinitewarfarecommunity.com" />
     <script type="application/ld+json" set:html={safeJsonLd}></script>
   </head>
-  <body>
+  <body class={bodyClass}>
     <a class="skip-link" href="#main-content">Skip to content</a>
     <SiteHeader />
-    <main id="main-content">
+    <main id="main-content" class={mainClass}>
       <slot />
     </main>
     <SiteFooter />

@@ -1,15 +1,11 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
-
-const articleTemplateUrl =
-  'https://github.com/MagnusHLund/infinitewarfarecommunity/blob/main/frontend/src/content/templates/article.md?plain=1';
 ---
 
 <SiteLayout
-  title="Write an Infinite Warfare Guide | Submit a Contribution"
-  description="Write and submit a complete Infinite Warfare guide in Markdown."
-  robots="noindex, follow"
+  title="Write an Infinite Warfare Guide | Community Contributions"
+  description="Learn how to write and submit a complete Infinite Warfare guide, then preview it with the site's production styling."
   breadcrumbs={[
     { name: 'Home', url: '/' },
     { name: 'Write a guide', url: '/write/' },
@@ -26,48 +22,38 @@ const articleTemplateUrl =
       <p class="eyebrow">Write for the community</p>
       <h1>Write a guide players can follow.</h1>
       <p class="page-lede">
-        Submit your guide.
-        A focused article which answers a players question or teaches them something new.
+        Share a complete, useful guide that answers a real player question or
+        teaches something new. Write it in Markdown and preview it in the style
+        used by published guides.
       </p>
+      <a class="button button-primary writer-start" href="/write/preview/">
+        Start writing your guide
+      </a>
       <ol class="writer-steps">
         <li>
           <span class="step-number">01</span>
           <div>
-            <h2>Write the complete guide</h2>
+            <h2>Answer a real question</h2>
             <p>
               Explain the whole solution so a reader can use it without needing
               you to finish the explanation. Include the context, prerequisites,
               steps, and any useful warnings or troubleshooting.
-              Take a look at our
-              <a href={articleTemplateUrl} target="_blank" rel="noopener noreferrer" style="font-weight: bold;"> article template </a>
-              for an example structure. The form collects the details needed to
-              publish your guide, so you can focus on the writing.
             </p>
           </div>
         </li>
         <li>
           <span class="step-number">02</span>
           <div>
-            <h2>Write it in Markdown</h2>
+            <h2>Write and preview on this site</h2>
             <p>
-              You can write it in any text editor and save it as a .md file.
-              If you want to preview the formatting as you write, try the
               <a
-                href="https://dillinger.io/"
+                href="/write/preview"
                 target="_blank"
-                style="font-weight: bold;"
+                class="highlight"
                 rel="noopener noreferrer"
-              > Dillinger live Markdown editor</a>.
-              Markdown includes formatting such as headings, lists, bold text,
-              links, tables, and code. You can also use HTML elements
-              or simple inline styles when you need more control. Dillinger
-              previews Markdown, HTML, and styling as you write. The finished
-              guide may still look a little different because our website has
-              its own styles as well. You do not need to be an expert it HTML or Markdown to write a guide.
-              Paste the complete text into the submission form with its title,
-              summary, topic, and the byline you want shown. The submitted
-              Markdown appears in a code block in the GitHub issue, so it is
-              easy to review and copy.
+              > The writing page</a> lets you switch between Markdown text and a
+              production-style preview. Your guide stays in this browser; no
+              external editor is needed.
             </p>
           </div>
         </li>
@@ -76,9 +62,9 @@ const articleTemplateUrl =
           <div>
             <h2>Keep your pictures in the guide</h2>
             <p>
-              If your guide has pictures, make sure they are included when you
-              copy the complete guide from Dillinger into the GitHub form. Check
-              that each picture is still in the right place before submitting.
+              Select local images in the editor and reference them in Markdown
+              to preview their placement. Attach those image files to the
+              submission and use the hosted image links in the final guide.
             </p>
           </div>
         </li>
@@ -89,7 +75,9 @@ const articleTemplateUrl =
             <p>
               A maintainer reviews the guide for clarity and accuracy. We may
               ask a question or suggest a small edit, but the submission should
-              already be a complete article that is ready for readers.
+              already be a complete article that is ready for readers. Copy the
+              guide Markdown, which includes the title, summary, topic, byline,
+              and publication date in the guide template's frontmatter.
             </p>
           </div>
         </li>

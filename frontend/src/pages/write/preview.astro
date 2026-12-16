@@ -1,0 +1,27 @@
+---
+import { getCollection } from 'astro:content';
+import GuideWriter from '../../components/GuideWriter';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+
+const publishedGuides = await getCollection('articles');
+const relatedGuideOptions = publishedGuides.map((guide) => ({
+  id: guide.id,
+  title: guide.data.title,
+}));
+---
+
+<SiteLayout
+  title="Write and Preview Your Guide"
+  description="Write your guide in Markdown and preview it with the site's published guide layout."
+  canonical={null}
+  robots="noindex, follow"
+  mainClass="main-preview-body"
+  bodyClass="guide-preview-body"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Write a guide', url: '/write/' },
+    { name: 'Guide editor', url: '/write/preview/' },
+  ]}
+>
+  <GuideWriter relatedGuideOptions={relatedGuideOptions} client:load />
+</SiteLayout>

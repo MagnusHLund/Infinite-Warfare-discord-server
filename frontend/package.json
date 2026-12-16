@@ -15,6 +15,8 @@
     "@astrojs/react": "7.1.9",
     "@astrojs/sitemap": "3.7.7",
     "astro": "7.4.14",
+    "github-slugger": "^2.0.0",
+    "marked": "^18.4.2",
     "react": "19.2.0",
     "react-dom": "19.2.0"
   },

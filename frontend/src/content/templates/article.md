@@ -23,15 +23,12 @@ pubDate: REPLACE-WITH-YYYY-MM-DD
 
 # Updated date is derived automatically from the Git history when this file changes.
 
-# Keep draft true while reviewing. Set false only when the guide is ready to publish.
-draft: true
-
 # Add a few specific terms a player might search for. Avoid repeating words
 # just to add keywords; tags are for navigation and filtering, not keyword stuffing.
 tags:
   - 'map or quest name'
 
-# Link to related article file names (without .md) to help readers and
+# Optional: link to related article file names (without .md) to help readers and
 # search engines discover connected guides.
 relatedArticles: []
 
