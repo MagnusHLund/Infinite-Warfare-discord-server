@@ -122,10 +122,14 @@ export default function GuideTextEditor({
       <label className="guide-markdown-label" htmlFor="guide-markdown">
         Guide Markdown
       </label>
+      <p className="guide-field-help guide-markdown-help" id="guide-markdown-help">
+        HTML and CSS styling are supported in Markdown and appear in the preview.
+      </p>
       <textarea
         id="guide-markdown"
         className="guide-markdown"
         required
+        aria-describedby="guide-markdown-help"
         value={markdown}
         onChange={(event) => onMarkdownChange(event.currentTarget.value)}
         placeholder={

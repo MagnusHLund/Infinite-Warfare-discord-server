@@ -115,6 +115,10 @@ body.guide-preview-body {
   margin-top: 1.4rem;
 }
 
+.guide-markdown-help {
+  margin: 0;
+}
+
 .guide-markdown {
   display: block;
   min-height: 34rem;
