@@ -21,7 +21,7 @@ function rewriteLocalImages(html: string, images: LocalImage[]) {
   const imageUrls = new Map(images.map((image) => [image.name, image.url]))
 
   return html.replace(
-    /(["'])\.\/images\/([^"']+)\1/g,
+    /(["'])((?:(?:\.\.\/)|\.\/)*images\/[^"']+)\1/g,
     (source, quote: string, path: string) => {
       let filename = path
       try {
@@ -30,6 +30,7 @@ function rewriteLocalImages(html: string, images: LocalImage[]) {
         return source
       }
 
+      filename = filename.split(/[?#]/, 1)[0].split('/').pop() ?? filename
       const localUrl = imageUrls.get(filename)
       return localUrl ? `${quote}${localUrl}${quote}` : source
     },

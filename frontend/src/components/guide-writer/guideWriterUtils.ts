@@ -58,7 +58,7 @@ export function formatGuideMarkdown(
     `description: ${yamlString(metadata.description)}`,
     `category: ${yamlString(metadata.category)}`,
     `author: ${yamlString(metadata.author)}`,
-    `authorType: 'Person'`,
+    `authorType: '${metadata.authorType}'`,
     `pubDate: ${new Date().toISOString().slice(0, 10)}`,
     yamlList('tags', splitList(metadata.tags).slice(0, maxTagCount)),
     yamlList('relatedArticles', splitList(metadata.relatedArticles)),

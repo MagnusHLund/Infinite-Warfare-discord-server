@@ -3,6 +3,10 @@ import GuideEditorToolbar from './guide-writer/GuideEditorToolbar'
 import GuideTextEditor from './guide-writer/GuideTextEditor'
 import { createGuidePreviewDocument } from './guide-writer/guidePreview'
 import {
+  importGuideFiles,
+  type ImportedGuide,
+} from './guide-writer/guideImport'
+import {
   defaultMetadata,
   guideCategories,
   guideStorageKeys,
@@ -104,7 +108,15 @@ export default function GuideWriter({ relatedGuideOptions }: Props) {
         for (const key of Object.keys(
           defaultMetadata,
         ) as (keyof GuideMetadata)[]) {
-          if (typeof saved[key] === 'string') restored[key] = saved[key]
+          const value = saved[key]
+          if (typeof value !== 'string') continue
+          if (key === 'authorType') {
+            if (value === 'Person' || value === 'Organization') {
+              restored.authorType = value
+            }
+          } else {
+            restored[key] = value
+          }
         }
         if (!currentMetadata && restored.category === 'Community') {
           restored.category = ''
@@ -227,6 +239,77 @@ export default function GuideWriter({ relatedGuideOptions }: Props) {
     }
   }
 
+  async function importGuide(files: FileList | null) {
+    const selectedFiles = Array.from(files ?? [])
+    const operationRevision = imageResetRevision.current
+    let importedGuide: ImportedGuide
+    try {
+      importedGuide = await importGuideFiles(selectedFiles)
+    } catch (error) {
+      setMessage(
+        error instanceof Error
+          ? error.message
+          : 'Could not import the selected guide.',
+      )
+      return
+    }
+
+    if (operationRevision !== imageResetRevision.current) return
+
+    const hasExistingGuide =
+      Boolean(
+        metadata.title ||
+          metadata.description ||
+          metadata.category ||
+          metadata.author ||
+          metadata.tags ||
+          metadata.relatedArticles ||
+          markdown.trim(),
+      ) || imagesRef.current.length > 0
+    if (
+      hasExistingGuide &&
+      !window.confirm(
+        'Importing this guide will replace your current guide and its images. Continue?',
+      )
+    ) {
+      return
+    }
+    if (operationRevision !== imageResetRevision.current) return
+
+    const revision = ++imageResetRevision.current
+    setMarkdown(importedGuide.markdown)
+    setMetadata(importedGuide.metadata)
+    imagesRef.current = importedGuide.images
+    setImages(importedGuide.images)
+    setMessage('Guide imported.')
+
+    try {
+      window.localStorage.setItem(
+        guideStorageKeys.markdown,
+        importedGuide.markdown,
+      )
+      window.localStorage.setItem(
+        guideStorageKeys.metadata,
+        JSON.stringify(importedGuide.metadata),
+      )
+      window.localStorage.removeItem(guideStorageKeys.previousMarkdown)
+    } catch {
+      setMessage('Guide imported, but your browser could not save it locally.')
+    }
+
+    const pendingWrite = imageWriteQueue.current.then(() =>
+      saveLocalImages(importedGuide.images),
+    )
+    imageWriteQueue.current = pendingWrite.catch(() => {})
+    try {
+      await pendingWrite
+    } catch {
+      if (revision === imageResetRevision.current) {
+        setMessage('Guide imported, but its images could not be saved locally.')
+      }
+    }
+  }
+
   async function copyGuideMarkdown() {
     if (!metadata.category) {
       setMessage('Choose a topic before copying your guide.')
@@ -342,6 +425,7 @@ export default function GuideWriter({ relatedGuideOptions }: Props) {
           onMarkdownChange={updateMarkdown}
           onImageFilesSelected={(files) => void updateImages(files)}
           onImageMarkdownCopy={(image) => void copyImageMarkdown(image)}
+          onGuideFilesSelected={(files) => void importGuide(files)}
         />
       ) : (
         <iframe

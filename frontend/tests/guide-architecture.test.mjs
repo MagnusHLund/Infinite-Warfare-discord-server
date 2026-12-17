@@ -120,6 +120,10 @@ test('the guide landing page is indexed and the writer tool is not', async () =>
     path.resolve(frontendRoot, '../.github/ISSUE_TEMPLATE/article-submission.yml'),
     'utf8',
   );
+  const updateTemplate = await readFile(
+    path.resolve(frontendRoot, '../.github/ISSUE_TEMPLATE/guide-update.yml'),
+    'utf8',
+  );
   assert.match(writePage, /<meta name="robots" content="index, follow/);
   assert.ok(sitemap.includes('https://infinitewarfarecommunity.com/write/'));
   assert.ok(writePage.includes('href="/write/preview/"'));
@@ -137,6 +141,22 @@ test('the guide landing page is indexed and the writer tool is not', async () =>
   assert.match(submissionTemplate, /Publishing permission/);
   assert.match(submissionTemplate, /required: true/);
   assert.doesNotMatch(submissionTemplate, /dillinger\.io/);
+  assert.ok(
+    writePage.includes(
+      'https://github.com/MagnusHLund/infinitewarfarecommunity/tree/main/frontend/src/content/articles/',
+    ),
+  );
+  assert.ok(writePage.includes('template=guide-update.yml'));
+  assert.match(writePage, /Import guide/);
+  const updateFields = [
+    ...updateTemplate.matchAll(/^\s+- type: ([\w-]+)$/gm),
+  ].map((match) => match[1]);
+  assert.deepEqual(updateFields, ['input', 'textarea', 'checkboxes']);
+  assert.match(updateTemplate, /^title: '\[Guide update\]: '/m);
+  assert.match(updateTemplate, /Link to the existing guide/);
+  assert.match(updateTemplate, /Complete updated guide Markdown/);
+  assert.match(updateTemplate, /Publishing permission/);
+  assert.match(updateTemplate, /required: true/);
 });
 
 test('published guide pages include canonical and article SEO metadata', async (t) => {

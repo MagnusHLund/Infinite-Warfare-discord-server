@@ -1,4 +1,5 @@
 import GuideImageManager from './GuideImageManager'
+import GuideImportButton from './GuideImportButton'
 import type { GuideMetadata, LocalImage } from './types'
 import { guideCategories } from './types'
 
@@ -10,6 +11,7 @@ interface Props {
   onMarkdownChange: (value: string) => void
   onImageFilesSelected: (files: FileList | null) => void
   onImageMarkdownCopy: (image: LocalImage) => void
+  onGuideFilesSelected: (files: FileList | null) => void
 }
 
 export default function GuideTextEditor({
@@ -20,6 +22,7 @@ export default function GuideTextEditor({
   onMarkdownChange,
   onImageFilesSelected,
   onImageMarkdownCopy,
+  onGuideFilesSelected,
 }: Props) {
   return (
     <div className="guide-editor-text">
@@ -119,12 +122,22 @@ export default function GuideTextEditor({
           </span>
         </label>
       </div>
-      <label className="guide-markdown-label" htmlFor="guide-markdown">
-        Guide Markdown
-      </label>
-      <p className="guide-field-help guide-markdown-help" id="guide-markdown-help">
-        HTML and CSS styling are supported in Markdown and appear in the preview.
-      </p>
+      <div className="guide-markdown-heading">
+        <label className="guide-markdown-label" htmlFor="guide-markdown">
+          Guide Markdown
+        </label>
+        <GuideImportButton onFilesSelected={onGuideFilesSelected} />
+      </div>
+      <div className="guide-markdown-help" id="guide-markdown-help">
+        <p className="guide-field-help">
+          HTML and CSS styling are supported in Markdown and appear in the
+          preview.
+        </p>
+        <p className="guide-field-help">
+          Import one .md file and any image files it references. Importing
+          replaces the current guide after confirmation.
+        </p>
+      </div>
       <textarea
         id="guide-markdown"
         className="guide-markdown"

@@ -111,18 +111,32 @@ body.guide-preview-body {
   white-space: nowrap;
 }
 
-.guide-markdown-label {
+.guide-markdown-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
   margin-top: 1.4rem;
 }
 
+.guide-markdown-label {
+  margin: 0;
+}
+
 .guide-markdown-help {
+  display: grid;
+  gap: 0.2rem;
+  margin-bottom: 0.45rem;
+}
+
+.guide-markdown-help p {
   margin: 0;
 }
 
 .guide-markdown {
   display: block;
   min-height: 34rem;
-  margin-top: 0.45rem;
   padding: 1rem;
   resize: vertical;
   font-family: ui-monospace, SFMono-Regular, Consolas, monospace;

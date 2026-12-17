@@ -1,0 +1,27 @@
+name: Update an existing guide
+description: Submit a complete, reviewed update to a published guide.
+title: '[Guide update]: '
+body:
+  - type: input
+    id: existing_guide
+    attributes:
+      label: Link to the existing guide
+      description: Paste the public URL of the guide you are updating.
+      placeholder: https://infinitewarfarecommunity.com/guides/example-guide/
+    validations:
+      required: true
+  - type: textarea
+    id: updated_guide_markdown
+    attributes:
+      label: Complete updated guide Markdown
+      description: Paste the complete updated Markdown copied from the [on-site guide writer](https://infinitewarfarecommunity.com/write/preview). Include the whole guide, not only the changed sections, and attach any image files separately.
+      render: markdown
+    validations:
+      required: true
+  - type: checkboxes
+    id: publishing
+    attributes:
+      label: Publishing permission
+      options:
+        - label: I wrote this update or have permission to share it, and I agree the updated guide may be published on the Infinite Warfare PC Community website with my name or handle.
+          required: true

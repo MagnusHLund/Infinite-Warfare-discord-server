@@ -8,6 +8,7 @@ export interface GuideMetadata {
   description: string
   category: string
   author: string
+  authorType: 'Person' | 'Organization'
   tags: string
   relatedArticles: string
 }
@@ -46,6 +47,7 @@ export const defaultMetadata: GuideMetadata = {
   description: '',
   category: '',
   author: '',
+  authorType: 'Person',
   tags: '',
   relatedArticles: '',
 }

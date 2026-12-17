@@ -82,6 +82,44 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
           </div>
         </li>
       </ol>
+      <aside class="writer-update-callout">
+        <p class="eyebrow">Updating a published guide?</p>
+        <h2>Start with the current version.</h2>
+        <p>
+          Browse the <a
+            href="https://github.com/MagnusHLund/infinitewarfarecommunity/tree/main/frontend/src/content/articles/"
+            class="highlight"
+          >guide files on GitHub</a>, open the guide's Markdown file, and
+          download its raw contents. In the 
+          <a
+            href="/write/preview/"
+            class="highlight"
+          > writing tool</a>, choose <strong>Import
+          guide</strong> and select the downloaded file along with any image
+          files it references. Make your changes, then copy the complete
+          updated Markdown.
+        </p>
+        <div class="writer-update-actions">
+          <a
+            class="button button-secondary"
+            href="https://github.com/MagnusHLund/infinitewarfarecommunity/tree/main/frontend/src/content/articles/"
+            rel="noopener noreferrer"
+          >
+            Browse guide files
+          </a>
+          <a
+            class="button button-primary"
+            href="https://github.com/MagnusHLund/Infinite-Warfare-discord-server/issues/new?template=guide-update.yml"
+            rel="nofollow"
+          >
+            Submit a guide update
+          </a>
+        </div>
+        <p class="writer-update-note">
+          The update form asks for the existing guide's public URL, the complete
+          copied Markdown, and permission to publish the update.
+        </p>
+      </aside>
       <a
         class="button button-primary writer-submit"
         href="https://github.com/MagnusHLund/Infinite-Warfare-discord-server/issues/new?template=article-submission.yml"

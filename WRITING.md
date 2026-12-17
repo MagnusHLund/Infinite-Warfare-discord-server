@@ -12,6 +12,13 @@ Anyone can write and submit a complete guide without editing website code. The g
 The submission form requires a GitHub account.
 Do not include private information. By submitting, you are asking for the material to be published on this website under your name or handle.
 
+## Update an existing guide
+
+1. Browse the [guide Markdown files on GitHub](https://github.com/MagnusHLund/infinitewarfarecommunity/tree/main/frontend/src/content/articles/), open the guide you want to update, and download its raw Markdown file. Download any local images it references if you want to preview them too.
+2. Open the [writing and preview tool](https://infinitewarfarecommunity.com/write/preview/), select **Import guide**, and choose the downloaded `.md` file along with its referenced images. Importing replaces the current guide after confirmation.
+3. Make and preview your changes, then copy the complete updated Markdown.
+4. Open the [guide update form](https://github.com/MagnusHLund/Infinite-Warfare-discord-server/issues/new?template=guide-update.yml). Provide the existing guide's public URL, paste the complete updated Markdown, and confirm the publishing permission checkbox.
+
 ## Publish a reviewed guide
 
 Each published guide is one Markdown file in src/content/articles/. Copy src/content/templates/article.md to a new file named with a short, lowercase URL slug, such as spaceland-power-switch.md.
